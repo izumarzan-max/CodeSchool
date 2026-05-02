@@ -1,0 +1,252 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Earthy warm palette */
+  --background: #F2E1D0;
+  --foreground: #2D2D23;
+  --card: #FDFAF6;
+  --card-foreground: #2D2D23;
+  --popover: #FDFAF6;
+  --popover-foreground: #2D2D23;
+  --primary: #854627;
+  --primary-foreground: #F2E1D0;
+  --secondary: #7B7458;
+  --secondary-foreground: #F2E1D0;
+  --muted: #D4C7B4;
+  --muted-foreground: #5C5C4F;
+  --accent: #B28753;
+  --accent-foreground: #2D2D23;
+  --destructive: #A63D2F;
+  --destructive-foreground: #F2E1D0;
+  --border: #D4C7B4;
+  --input: #E8DED0;
+  --ring: #854627;
+  --chart-1: #854627;
+  --chart-2: #B28753;
+  --chart-3: #7B7458;
+  --chart-4: #A63D2F;
+  --chart-5: #6B5344;
+  --radius: 1rem;
+  --sidebar: #F2E1D0;
+  --sidebar-foreground: #2D2D23;
+  --sidebar-primary: #854627;
+  --sidebar-primary-foreground: #F2E1D0;
+  --sidebar-accent: #D4C7B4;
+  --sidebar-accent-foreground: #2D2D23;
+  --sidebar-border: #D4C7B4;
+  --sidebar-ring: #854627;
+}
+
+.dark {
+  /* Dark earthy palette */
+  --background: #2D2D23;
+  --foreground: #F2E1D0;
+  --card: #3A3A2E;
+  --card-foreground: #F2E1D0;
+  --popover: #3A3A2E;
+  --popover-foreground: #F2E1D0;
+  --primary: #B28753;
+  --primary-foreground: #2D2D23;
+  --secondary: #7B7458;
+  --secondary-foreground: #F2E1D0;
+  --muted: #4A4A3E;
+  --muted-foreground: #B8A99A;
+  --accent: #854627;
+  --accent-foreground: #F2E1D0;
+  --destructive: #C75A4A;
+  --destructive-foreground: #F2E1D0;
+  --border: #4A4A3E;
+  --input: #3A3A2E;
+  --ring: #B28753;
+  --chart-1: #B28753;
+  --chart-2: #854627;
+  --chart-3: #7B7458;
+  --chart-4: #C75A4A;
+  --chart-5: #8B7355;
+  --sidebar: #2D2D23;
+  --sidebar-foreground: #F2E1D0;
+  --sidebar-primary: #B28753;
+  --sidebar-primary-foreground: #2D2D23;
+  --sidebar-accent: #4A4A3E;
+  --sidebar-accent-foreground: #F2E1D0;
+  --sidebar-border: #4A4A3E;
+  --sidebar-ring: #B28753;
+}
+
+@theme inline {
+  --font-sans: var(--font-lora), 'Lora', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-heading: var(--font-lora), 'Lora', Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Global transitions */
+a, button, input, textarea, select,
+.card, .btn, [class*="hover:"] {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--primary);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--primary), 0 0 30px var(--primary);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fade-in-left {
+  animation: fadeInLeft 0.6s ease-out forwards;
+}
+
+.animate-fade-in-right {
+  animation: fadeInRight 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Stagger animations for lists */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* Hover effects */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(0,0,0,0.15);
+}
+
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+/* Page transition wrapper */
+.page-transition {
+  animation: fadeInUp 0.5s ease-out;
+}
